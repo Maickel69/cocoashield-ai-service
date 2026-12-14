@@ -25,7 +25,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-CLASSES = ["Monilia", "Escoba de Bruja", "Mazorca Negra", "Sano"]
+CLASSES = ["Monilia", "Escoba de Bruja", "Mazorca Negra", "Sano", "No es cacao"]
 
 DISEASE_DETAILS = {
     "Monilia": {
@@ -51,6 +51,12 @@ DISEASE_DETAILS = {
         "severity": "Ninguna",
         "description": "Tejido vegetal y frutos en óptimo estado fitosanitario, sin presencia de necrosis, lesiones micóticas ni malformaciones.",
         "treatment": "Mantener labores culturales preventivas, deshierbe oportuno, fertilización balanceada y monitoreo regular."
+    },
+    "No es cacao": {
+        "scientific_name": "Imagen fuera de dominio botánico",
+        "severity": "No aplica",
+        "description": "La fotografía no corresponde a frutos, hojas, ramas ni árboles de cacao.",
+        "treatment": "Enfoca directamente una mazorca o rama de cacao con buena iluminación y repite el escaneo."
     }
 }
 
@@ -100,9 +106,12 @@ Analiza con rigor científico la fotografía y clasifica el estado en UNA de las
 4. 'Sano':
    - Mazorcas, ramas y follaje vigoroso y limpio, de coloración verde o amarilla uniforme (o rojizo/morado natural según la variedad y maduración fisiológica), sin manchas necróticas ni pudriciones activas. Mazorcas sanas dentro de fundas plásticas sin lesiones oscuras se clasifican como Sano.
 
+5. 'No es cacao':
+   - Si la imagen NO muestra frutos, hojas, ramas ni árboles de cacao (por ejemplo: laptops, celulares, escritorios, paredes, personas, vehículos u objetos cotidianos), clasifícala OBLIGATORIAMENTE como 'No es cacao'. Nunca fuerces 'Sano' sobre objetos que no son plantas de cacao.
+
 Responde ÚNICAMENTE un objeto JSON válido con esta estructura exacta:
 {
-  "diagnosis": "Mazorca Negra" | "Monilia" | "Escoba de Bruja" | "Sano",
+  "diagnosis": "Mazorca Negra" | "Monilia" | "Escoba de Bruja" | "Sano" | "No es cacao",
   "confidence": 96.0,
   "description": "Explicación agronómica detallada y signos visuales observados en la imagen",
   "treatment": "Protocolo de manejo cultural o fitosanitario inmediato recomendado"
